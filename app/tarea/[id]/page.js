@@ -14,7 +14,7 @@ alta: "bg-rose-100 text-rose-800 border-rose-300",
 
 function DetalleTareaContenido() {
 const params = useParams();
-const { tareas, alternarTarea } = useTareas();
+const { tareas, toggleTarea } = useTareas();
 const [mounted, setMounted] = useState(false);
 
 useEffect(() => {
@@ -88,7 +88,7 @@ tarea.completada ? "text-emerald-600" : "text-slate-500"
 </p>
 
 <button
-onClick={() => alternarTarea(tarea.id)}
+onClick={() => toggleTarea(tarea.id)}
 className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800"
 >
 {tarea.completada ? "Marcar como pendiente" : "Marcar como completada"}
